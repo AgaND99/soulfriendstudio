@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soul Friend Studio</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to bottom, #fff8e7, #ffd36b);
+        overflow: hidden;
+        font-family: 'Georgia', serif;
+    }
+
+    /* Curved title */
+    h1 {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-5deg);
+        font-size: 3rem;
+        color: #c26d5e;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Butterfly style */
+    .butterfly {
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/7b/Monarch_Butterfly_Danaus_plexippus_Male_2664px.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: fly 12s linear infinite;
+    }
+
+    /* Keyframes for flying motion */
+    @keyframes fly {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% { opacity: 1; }
+        50% {
+            transform: translateY(50vh) translateX(100px) rotate(20deg);
+        }
+        100% {
+            transform: translateY(-20vh) translateX(-100px) rotate(-20deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Soul Friend Studio</h1>
+
+<script>
+    // Create multiple butterflies
+    function createButterfly() {
+        const butterfly = document.createElement('div');
+        butterfly.classList.add('butterfly');
+
+        // Random start position and delay
+        butterfly.style.left = Math.random() * window.innerWidth + 'px';
+        butterfly.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(butterfly);
+
+        // Remove after animation
+        setTimeout(() => {
+            butterfly.remove();
+        }, 12000);
+    }
+
+    // Keep spawning butterflies
+    setInterval(createButterfly, 2000);
+</script>
+
+</body>
+</html>
